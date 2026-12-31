@@ -2,25 +2,24 @@
 const autonex = {
   title: "Autonex",
   status: "In production",
-  lead: "The internal tool behind the Alcaldía de Cali's press releases — now a full front-end for its legacy CMS. Publishing one on cali.gov.co used to take 20–30 minutes of manual work; with Autonex it takes 1–2 minutes of review.",
+  lead: "Production internal platform I built solo for the Alcaldía de Cali, replacing a legacy CMS workflow. Cut press-release publishing from 20–30 minutes of manual work to 1–2 minutes.",
   stats: [
-    { value: "10–20×", label: "less hands-on time per press release" },
-    { value: "757", label: "press releases published in 15 weeks" },
-    { value: "2.0 min", label: "median time from draft ready to live" },
-    { value: "27 s", label: "median time to build a full draft" }
+    { value: "757", label: "releases published in 15 weeks" },
+    { value: "250+ hrs", label: "of manual work saved" },
+    { value: "27 s", label: "median draft build time" },
+    { value: "1,150+", label: "automated tests" }
   ],
-  footnote: "Measured from production logs (Sep–Dec 2026). Manual CMS time is an estimate (~250+ hours saved so far).",
+  footnote: "Measured from production logs (Sep–Dec 2026). Hours saved estimated against 20–30 min manual CMS work.",
   highlights: [
-    { title: "Starts before anyone asks.", text: "Monitors multiple inboxes, parses Word docs, smart-crops covers, builds photo galleries (3,000+ photos uploaded), and drafts everything automatically — then sends a desktop or phone push notification when it's ready." },
-    { title: "Closes the whole publishing loop.", text: "On publish, notifies the WhatsApp press group (610+ alerts sent), logs the work to the team's task tracker over HTTP (820+ entries), uploads YouTube or embeds Instagram videos — including videos sent via WhatsApp — and automates monthly reports to Google Drive." },
-    { title: "Reads marked-up screenshots without a vision LLM.", text: "Parses homepage placement instructions sent on WhatsApp (130+ requests) using Tesseract OCR and cyan-ink stroke detection to identify crossed-out stories and handwritten rankings, then updates cali.gov.co's homepage blocks on publish." },
-    { title: "Replaces the legacy CMS admin.", text: "Grew into a 7-module admin panel over direct HTTP — publications, galleries, documents, homepage blocks & sliders, users & permissions, calendar, and directory — plus live editing of published articles (230+ edits)." },
-    { title: "No silent failures, people stay in control.", text: "Catches duplicates and CMS-breaking characters, verifies every write by reading the CMS back, renews expired sessions via email security codes, and never publishes without a human click." }
+    { title: "Reverse-engineered legacy CMS.", text: "Replaced 7 admin modules over direct HTTP (757 releases, 3,000+ photos, 237 live edits) with read-back verification." },
+    { title: "End-to-end automation.", text: "Auto-drafts from email, sends push alerts and 610+ WhatsApp updates, and logs 820+ tasks over HTTP." },
+    { title: "Pragmatic computer vision.", text: "Parses marked-up homepage screenshots from WhatsApp (137 requests) with Tesseract OCR and pixel analysis — no vision LLM." },
+    { title: "Built for reliability.", text: "Self-healing email-code auth, duplicate/sanitization guards, background queues, and human-in-the-loop publishing." }
   ],
-  builtWith: "Solo and end to end, from product design to the home server it runs on: a Vue 3 + shadcn-vue + Tiptap interface, a Bun and Express API driving the CMS and task tracker over direct HTTP (with Playwright for YouTube and WhatsApp), local AI via llama.cpp for document descriptions, Tesseract OCR for screenshot parsing, 1,150+ automated tests, and Cloudflare Access keeping it private.",
+  builtWith: "Solo from product design to self-hosted ops: Vue 3 + TypeScript + shadcn-vue frontend, Bun + Express API over direct HTTP (Playwright for YouTube/WhatsApp), local llama.cpp AI, and Cloudflare Access.",
   video: "/projects/autonex.mp4",
   poster: "/projects/autonex-poster.webp",
-  techStack: ["Vue 3", "TypeScript", "shadcn-vue", "Tiptap", "Tailwind CSS", "Bun", "Express", "Playwright", "Tesseract OCR", "llama.cpp", "Web Push", "Cloudflare Access", "Vitest"]
+  techStack: ["TypeScript", "Vue 3", "shadcn-vue", "Tailwind CSS", "Bun", "Express", "Playwright", "Tesseract OCR", "llama.cpp", "Cloudflare Access", "Vitest"]
 };
 
 const projects = [
@@ -123,7 +122,7 @@ const projects = [
 
         <div class="project-links flex flex-wrap gap-x-4 gap-y-2 justify-between items-baseline">
           <a href="#contact" class="project-link inline-block text-[var(--accent)] no-underline border-b border-[var(--accent)] transition-opacity duration-300 hover:opacity-80 text-sm">
-            Have a process that eats hours every week? Let's automate it
+            Looking for an engineer who ships end to end? Let's talk
           </a>
           <span class="flex gap-4 items-baseline">
             <a href={autonex.video} class="project-link inline-block text-[var(--secondary)] no-underline border-b border-[var(--secondary)] transition-opacity duration-300 hover:opacity-80 text-sm" target="_blank">
