@@ -2,24 +2,25 @@
 const autonex = {
   title: "Autonex",
   status: "In production",
-  lead: "The internal tool behind the Alcaldía de Cali's press releases. Publishing one on cali.gov.co used to take 20–30 minutes of manual work in the CMS. With Autonex it takes 1–2 minutes of review.",
+  lead: "The internal tool behind the Alcaldía de Cali's press releases — now a full front-end for its legacy CMS. Publishing one on cali.gov.co used to take 20–30 minutes of manual work; with Autonex it takes 1–2 minutes of review.",
   stats: [
     { value: "10–20×", label: "less hands-on time per press release" },
-    { value: "6.4 min", label: "median time from email to live" },
-    { value: "303", label: "press releases published in 6 weeks" },
-    { value: "25 s", label: "median time to build a full draft" }
+    { value: "757", label: "press releases published in 15 weeks" },
+    { value: "2.0 min", label: "median time from draft ready to live" },
+    { value: "27 s", label: "median time to build a full draft" }
   ],
-  footnote: "Autonex times are measured from its logs. The manual time is an estimate.",
+  footnote: "Measured from production logs (Sep–Dec 2026). Manual CMS time is an estimate (~250+ hours saved so far).",
   highlights: [
-    { title: "Does the busywork.", text: "Reads the Word doc, crops the cover, builds the photo gallery and fills in every field of the CMS." },
-    { title: "Starts before anyone asks.", text: "Press releases that arrive by email are drafted automatically, and a push notification on desktop or phone says when they're ready." },
-    { title: "No silent failures.", text: "Catches duplicates and anything the CMS would quietly break, and checks every step by reading the CMS back." },
-    { title: "People stay in control.", text: "It can't publish on its own: a person always makes the final click." }
+    { title: "Starts before anyone asks.", text: "Monitors multiple inboxes, parses Word docs, smart-crops covers, builds photo galleries (3,000+ photos uploaded), and drafts everything automatically — then sends a desktop or phone push notification when it's ready." },
+    { title: "Closes the whole publishing loop.", text: "On publish, notifies the WhatsApp press group (610+ alerts sent), logs the work to the team's task tracker over HTTP (820+ entries), uploads YouTube or embeds Instagram videos — including videos sent via WhatsApp — and automates monthly reports to Google Drive." },
+    { title: "Reads marked-up screenshots without a vision LLM.", text: "Parses homepage placement instructions sent on WhatsApp (130+ requests) using Tesseract OCR and cyan-ink stroke detection to identify crossed-out stories and handwritten rankings, then updates cali.gov.co's homepage blocks on publish." },
+    { title: "Replaces the legacy CMS admin.", text: "Grew into a 7-module admin panel over direct HTTP — publications, galleries, documents, homepage blocks & sliders, users & permissions, calendar, and directory — plus live editing of published articles (230+ edits)." },
+    { title: "No silent failures, people stay in control.", text: "Catches duplicates and CMS-breaking characters, verifies every write by reading the CMS back, renews expired sessions via email security codes, and never publishes without a human click." }
   ],
-  builtWith: "Solo and end to end, from product design to the server it runs on: a Vue 3 + shadcn-vue interface, a Bun and Express API that drives the CMS over plain HTTP (with Playwright as a fallback), 930 automated tests, and a Cloudflare setup that keeps it private.",
+  builtWith: "Solo and end to end, from product design to the home server it runs on: a Vue 3 + shadcn-vue + Tiptap interface, a Bun and Express API driving the CMS and task tracker over direct HTTP (with Playwright for YouTube and WhatsApp), local AI via llama.cpp for document descriptions, Tesseract OCR for screenshot parsing, 1,150+ automated tests, and Cloudflare Access keeping it private.",
   video: "/projects/autonex.mp4",
   poster: "/projects/autonex-poster.webp",
-  techStack: ["Vue 3", "TypeScript", "shadcn-vue", "Tailwind CSS", "Bun", "Express", "Playwright", "Web Push", "Cloudflare Access", "Vitest"]
+  techStack: ["Vue 3", "TypeScript", "shadcn-vue", "Tiptap", "Tailwind CSS", "Bun", "Express", "Playwright", "Tesseract OCR", "llama.cpp", "Web Push", "Cloudflare Access", "Vitest"]
 };
 
 const projects = [
